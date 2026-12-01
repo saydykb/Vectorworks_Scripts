@@ -1,6 +1,16 @@
 """General utilities that are not tied to a particular object type."""
+import os
 import re
 import vs
+
+
+# Top of the scripts folder (the folder that holds main.py and helpers/)
+SCRIPTS_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def output_path(filename):
+    """Full path for a debug/output file written to the top of the scripts folder."""
+    return os.path.join(SCRIPTS_ROOT, filename)
 
 
 def dim(text):

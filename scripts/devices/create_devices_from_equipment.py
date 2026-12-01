@@ -26,8 +26,8 @@ from helpers.sockets import (DEVICE_DEFINITION_RECORD, SOCKET_GROUPS_FIELD, _rea
                              add_sockets, body_height_for, count_per_side, device_parts,
                              equipment_socket_groups, expand_socket_groups,
                              socket_definition_sources)
-from helpers.utils import dim
-from align_device_sockets import align_device_sockets
+from helpers.utils import dim, output_path
+from scripts.devices.align_device_sockets import align_device_sockets
 
 
 # ---------------------------------------------------------------------------
@@ -49,9 +49,9 @@ NAME_FIELDS_TO_SET = ['name', 'tag']
 DESIGN_LAYER = 1  # GetObjectVariableInt(layer, 154)
 GROUP_TYPE = 11
 
-# Debug log: what happened for each equipment item (written next to this script)
+# Debug log: what happened for each equipment item (written to the top of the scripts folder)
 WRITE_LOG = False
-LOG_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "create_devices_log.txt")
+LOG_FILE = output_path("create_devices_log.txt")
 # Object types measured when finding free space on the layer:
 # rectangle, oval, polygon, group (non-empty), symbol, polyline
 MEASURED_TYPES = (3, 4, 5, 11, 15, 21)

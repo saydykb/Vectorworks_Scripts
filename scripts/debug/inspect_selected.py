@@ -1,6 +1,6 @@
 """
 Debug tool: write the full structure of the selected objects to
-inspect_output.txt (next to this script).
+inspect_output.txt at the top of the scripts folder.
 
 For every selected object (and everything nested inside it) it lists:
     - object type, class, name and location
@@ -12,11 +12,12 @@ For every selected object (and everything nested inside it) it lists:
 Use it to see where ConnectCAD keeps things like sockets on equipment items.
 """
 import json
-import os
 import vs
 
+from helpers.utils import output_path
 
-OUTPUT_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "inspect_output.txt")
+
+OUTPUT_FILE = output_path("inspect_output.txt")
 MAX_DEPTH = 6
 MAX_VALUE_LEN = 120
 

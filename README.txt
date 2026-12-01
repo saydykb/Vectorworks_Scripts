@@ -23,8 +23,27 @@ SETUP
 1. Copy main.py into a Python script in the Resource Manager and run it.
 2. The first run creates ~/Documents/Vectorworks_Scripts with
    active_scripts.py and CustomDropdownDialog.py if they are missing.
-3. Put your scripts in that folder (subfolders are fine).
+3. Put your scripts in that folder (see FOLDER LAYOUT; subfolders are fine).
 4. Run the main.py script in Vectorworks to open the "Run Process" menu.
+
+
+FOLDER LAYOUT
+-------------
+main.py, active_scripts.py, CustomDropdownDialog.py
+                     The framework. main.py looks for the other two by fixed
+                     path, so these must stay at the top of the folder.
+helpers/             Shared functions used by several scripts.
+scripts/             Everything in the Run Process menu, by topic:
+    devices/         ConnectCAD devices and equipment items
+    circuits/        circuits and cables
+    rooms/           room numbers and device locations
+    panels/          panel drawings
+    debug/           tools for finding out how objects are stored
+archive/             Scripts that work but are not in the menu or not used.
+
+Every folder under scripts/ (and helpers/) has an __init__.py so Python
+treats it as a package. Debug output files (inspect_output.txt,
+create_devices_log.txt) are written to the top of the folder.
 
 
 HOW IT FITS TOGETHER
@@ -36,8 +55,9 @@ main.py
 
 active_scripts.py
     Builds the "Run Process" dropdown. To add a script:
-        1. Import it at the top, e.g.
-               from my_script import main as my_script
+        1. Put the script in the right scripts/ subfolder and import it at
+           the top, e.g.
+               from scripts.devices.my_script import main as my_script
         2. Add a menu entry in main():
                dropdown.add_choice("Menu Text", lambda: my_script())
            For a class-based script use lambda: MyClass().run()
@@ -51,7 +71,7 @@ CustomDropdownDialog.py
                        - do the work for the chosen option.
     Calling run() runs add_choices(), shows the dropdown, then calls
     run_choice() with the selection. active_scripts.py and
-    CableLengthDropdownDialog are both built on it.
+    scripts/circuits/cable_length.py are both built on it.
 
 helpers/
     Shared functions used by several scripts (see HELPER MODULES below).
@@ -59,7 +79,7 @@ helpers/
 
 MENU FUNCTIONS
 --------------
-Change Room Numbers  (change_device_room_numbers.py)
+Change Room Numbers  (scripts/rooms/change_device_room_numbers.py)
     Works on the SELECTED devices. Asks for a room (e.g. "101-Lobby"), an
     optional rack, and a "Delete Rack Location?" checkbox. For each device it:
       - sets the location room to the room name (spaces removed),
@@ -69,18 +89,18 @@ Change Room Numbers  (change_device_room_numbers.py)
         entered, clears it if the checkbox is ticked, otherwise leaves it.
     Entering "Room" as the room clears the room and rack.
 
-Change Circuit Prefix  (change_cable_prefix.py)
+Change Circuit Prefix  (scripts/circuits/change_cable_prefix.py)
     Lists every circuit prefix in the drawing (the part of the circuit number
     before the first "-"). Pick one and type a replacement; every circuit with
     that prefix is renumbered, e.g. CTL-005 -> C-005.
 
-Change Cable Type  (change_cable_type.py)
+Change Cable Type  (scripts/circuits/change_cable_type.py)
     Shows one dropdown per circuit prefix, listing the ConnectCAD cable types
     (read from CableTypes.txt in both the user and application ConnectCAD
     databases for the running Vectorworks version). Every circuit with that
     prefix gets the chosen cable type; "No Change" leaves a prefix alone.
 
-Sync Room Numbers  (sync_device_with_location.py)
+Sync Room Numbers  (scripts/rooms/sync_device_with_location.py)
     Uses two layers: "Schematic_Outline" and "Schematic".
       - On Schematic_Outline it finds every rectangle / polygon / polyline
         and the text inside it, which must read "Room#-RoomName" (e.g.
@@ -89,7 +109,7 @@ Sync Room Numbers  (sync_device_with_location.py)
         same changes as Change Room Numbers: room number prefix on the name
         and Display Tag, room name in the location.
 
-Sync Records  (SyncDeviceEquipmentRecords.py)
+Sync Records  (scripts/devices/sync_device_equipment_records.py)
     Makes each Equipment Item and the devices linked to it carry the same
     custom records and field values.
       1. Collects every Equipment Item, its linked devices
@@ -104,16 +124,17 @@ Sync Records  (SyncDeviceEquipmentRecords.py)
       3. Apply: missing records are attached and every object in the group
          gets the chosen / shared values. Cancel changes nothing.
 
-Calculate Cable Length  (custom_scripts/CableLengthDropdownDialog.py)
+Calculate Cable Length  (scripts/circuits/cable_length.py)
     Lists every cable type used by circuits. Pick one to see the total
     calculated cable length of all circuits using it.
 
 Deselect not Circuit / Deselect not Device / Deselect not Equipment
+    (built into active_scripts.py)
     Deselects everything that is not a Circuit, Device or Equipment Item,
     leaving only that kind of object selected. Handy before running scripts
     that work on the selection.
 
-Create Devices From Equipment  (create_devices_from_equipment.py)
+Create Devices From Equipment  (scripts/devices/create_devices_from_equipment.py)
     Creates a schematic device for every Equipment Item.
       - Asks which design layer to place them on (defaults to "Schematic").
       - Each device is 2.5" wide, built from a CC-Device-Graphics rectangle
@@ -129,7 +150,7 @@ Create Devices From Equipment  (create_devices_from_equipment.py)
     Settings (sizes, gaps, class, layer) are at the top of the file. Set
     WRITE_LOG = True to write create_devices_log.txt with details per item.
 
-Align Sockets on Selected Devices  (align_device_sockets.py)
+Align Sockets on Selected Devices  (scripts/devices/align_device_sockets.py)
     For each SELECTED device, puts its sockets in the standard layout:
     inputs on the left edge, outputs on the right (bidirectional sockets
     follow their Orientation), the first 3/4" below the top of the device
@@ -137,25 +158,25 @@ Align Sockets on Selected Devices  (align_device_sockets.py)
     already in place are not touched. Create Devices From Equipment uses the
     same function.
 
-Get Info
+Get Info  (scripts/debug/get_info.py)
     Shows the type number, plug-in name and parent type of the first
     selected object. Quick check of what an object is.
 
-Inspect Selected  (inspect_selected.py)
+Inspect Selected  (scripts/debug/inspect_selected.py)
     Debug tool. Writes everything about the selected objects to
-    inspect_output.txt in this folder: type, class, location, every record
+    inspect_output.txt at the top of the folder: type, class, location, every record
     and field value (JSON pretty-printed), and everything nested inside
     groups, plug-in objects and symbols. Use it to find how ConnectCAD stores
     something before scripting it.
 
-Find Equipment/Device Symbols  (find_device_symbols.py)
+Find Equipment/Device Symbols  (scripts/devices/find_device_symbols.py)
     Checks every symbol in the current file and writes
     "<file name> - symbol report.csv" to ~/Documents with each symbol's
     folder, type (2D / 3D / hybrid), whether it has a ConnectCAD device
     definition, make, model and records. The alert lists the 3D / hybrid
     symbols that have a device definition (usable as equipment + device).
 
-Prep Panel  (prep_panel.py)
+Prep Panel  (scripts/panels/prep_panel.py)
     In-house helper that converts the graphics of a panel drawing so it is
     ready to use in Lightwright. Works on the SELECTED objects on the active
     layer:
@@ -172,11 +193,13 @@ Prep Panel  (prep_panel.py)
     is missing, no symbols are replaced (the class changes still happen).
     An alert reports how many objects of each kind were changed.
 
-Not in the menu:
+Not in the menu (archive/):
     change_adapter_socket.py - renames sockets inside the selected adapters
         to "PortNN" with tag "NN" (works, but not currently needed).
-    custom_scripts/DeviceCollection.py - files device symbols into folders
-        by make (not currently used).
+    device_collection.py - files device symbols into folders by make (not
+        currently used).
+    logger.py - small helper that shows accumulating messages with
+        vs.Message (not currently used).
 
 
 HELPER MODULES (helpers/)
@@ -186,6 +209,9 @@ helpers/dialogs.py
         Event / button ids used by Layout Manager dialog handlers.
 
 helpers/utils.py
+    output_path(filename)
+                         Path for a debug/output file at the top of the
+                         scripts folder.
     dim(text)            Converts a dimension string such as '2.5"' or
                          '3/4"' to document units.
     value_sort_key(value)
@@ -256,8 +282,3 @@ helpers/sockets.py
     create_socket(device, spec, x, y), add_sockets(device, specs)
                          Create sockets inside a device at their positions.
 
-
-OTHER FILES
------------
-logger.py          Small helper that shows accumulating messages with
-                   vs.Message.

@@ -1,20 +1,28 @@
 import vs
 import sys
 from CustomDropdownDialog import CustomDropdownDialog
-from custom_scripts.CableLengthDropdownDialog import CableLengthDropdownDialog
-from custom_scripts.DeviceCollection import DeviceSymbolProcessor
-from change_device_room_numbers import main as change_device_room_numbers
-from SyncDeviceEquipmentRecords import main as sync_device_records
-from change_adapter_socket import main as change_adapter_socket
-from get_info import get_info
-from change_cable_prefix import main as change_circuit_prefix
-from sync_device_with_location import main as sync_room_numbers
-from change_cable_type import main as change_cable_type
-from find_device_symbols import main as find_device_symbols
-from create_devices_from_equipment import main as create_devices_from_equipment
-from inspect_selected import main as inspect_selected
-from align_device_sockets import main as align_device_sockets
-from prep_panel import main as prep_panel
+
+# Devices and equipment
+from scripts.devices.create_devices_from_equipment import main as create_devices_from_equipment
+from scripts.devices.align_device_sockets import main as align_device_sockets
+from scripts.devices.sync_device_equipment_records import main as sync_device_records
+from scripts.devices.find_device_symbols import main as find_device_symbols
+
+# Circuits and cables
+from scripts.circuits.change_cable_prefix import main as change_circuit_prefix
+from scripts.circuits.change_cable_type import main as change_cable_type
+from scripts.circuits.cable_length import CableLengthDropdownDialog
+
+# Rooms and locations
+from scripts.rooms.change_device_room_numbers import main as change_device_room_numbers
+from scripts.rooms.sync_device_with_location import main as sync_room_numbers
+
+# Panels
+from scripts.panels.prep_panel import main as prep_panel
+
+# Debugging
+from scripts.debug.get_info import get_info
+from scripts.debug.inspect_selected import main as inspect_selected
 
 def main():
     dropdown = MainDropdownDialog()
@@ -29,7 +37,7 @@ def main():
     dropdown.add_choice("Deselect not Equipment", lambda: vs.DSelectObj("INSYMBOL & INVIEWPORT & (PON<>'EquipItem')"))
     dropdown.add_choice("Create Devices From Equipment", lambda: create_devices_from_equipment())
     dropdown.add_choice("Align Sockets on Selected Devices", lambda: align_device_sockets())
-# works, but not needed    dropdown.add_choice("Renumber adapter Sockets", lambda: change_adapter_socket())
+# "Renumber adapter Sockets" works but is not needed; it is in archive/change_adapter_socket.py
     dropdown.add_choice("Get Info", lambda: get_info())
     dropdown.add_choice("Inspect Selected (writes inspect_output.txt)", lambda: inspect_selected())
     dropdown.add_choice("Find Equipment/Device Symbols", lambda: find_device_symbols())

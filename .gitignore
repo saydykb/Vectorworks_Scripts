@@ -1,0 +1,6 @@
+# Python compiled cache
+__pycache__/
+
+# Debug output written by the scripts
+inspect_output.txt
+create_devices_log.txt
