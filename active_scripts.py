@@ -14,6 +14,7 @@ from find_device_symbols import main as find_device_symbols
 from create_devices_from_equipment import main as create_devices_from_equipment
 from inspect_selected import main as inspect_selected
 from align_device_sockets import main as align_device_sockets
+from prep_panel import main as prep_panel
 
 def main():
     dropdown = MainDropdownDialog()
@@ -32,6 +33,7 @@ def main():
     dropdown.add_choice("Get Info", lambda: get_info())
     dropdown.add_choice("Inspect Selected (writes inspect_output.txt)", lambda: inspect_selected())
     dropdown.add_choice("Find Equipment/Device Symbols", lambda: find_device_symbols())
+    dropdown.add_choice("Prep Panel", lambda: prep_panel())
     dropdown.run()
 
 class MainDropdownDialog(CustomDropdownDialog):

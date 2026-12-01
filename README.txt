@@ -155,6 +155,23 @@ Find Equipment/Device Symbols  (find_device_symbols.py)
     definition, make, model and records. The alert lists the 3D / hybrid
     symbols that have a device definition (usable as equipment + device).
 
+Prep Panel  (prep_panel.py)
+    In-house helper that converts the graphics of a panel drawing so it is
+    ready to use in Lightwright. Works on the SELECTED objects on the active
+    layer:
+      - Ungroups everything, including nested groups.
+      - Puts all text in class CC-Panel-Text, polylines that are in class
+        "None" in CC-Panel-Line, and rectangles that are in class "None" in
+        CC-Panel-Outline, and sets their pen colour to "by class". The
+        classes are created if they don't exist.
+      - Replaces every connector symbol (name starting with "con_") with the
+        punchout_D-SeriesBlank symbol, or punchout_D-SeriesBlank_rotated when
+        the original's name contains "rotated", keeping its position,
+        rotation and class.
+    Both punchout symbol definitions must already be in the file; if either
+    is missing, no symbols are replaced (the class changes still happen).
+    An alert reports how many objects of each kind were changed.
+
 Not in the menu:
     change_adapter_socket.py - renames sockets inside the selected adapters
         to "PortNN" with tag "NN" (works, but not currently needed).
