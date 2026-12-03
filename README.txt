@@ -32,16 +32,17 @@ FOLDER LAYOUT
 main.py, active_scripts.py, CustomDropdownDialog.py
                      The framework. main.py looks for the other two by fixed
                      path, so these must stay at the top of the folder.
-helpers/             Shared functions used by several scripts.
 scripts/             Everything in the Run Process menu, by topic:
+    helpers/         shared functions used by several scripts
     devices/         ConnectCAD devices and equipment items
     circuits/        circuits and cables
     rooms/           room numbers and device locations
     panels/          panel drawings
+    general/         classes and other general tools
     debug/           tools for finding out how objects are stored
 archive/             Scripts that work but are not in the menu or not used.
 
-Every folder under scripts/ (and helpers/) has an __init__.py so Python
+Every folder under scripts/ (including scripts/helpers/) has an __init__.py so Python
 treats it as a package. Debug output files (inspect_output.txt,
 create_devices_log.txt) are written to the top of the folder.
 
@@ -73,8 +74,9 @@ CustomDropdownDialog.py
     run_choice() with the selection. active_scripts.py and
     scripts/circuits/cable_length.py are both built on it.
 
-helpers/
+scripts/helpers/
     Shared functions used by several scripts (see HELPER MODULES below).
+    Import them as e.g.  from scripts.helpers.utils import dim
 
 
 MENU FUNCTIONS
@@ -193,6 +195,20 @@ Prep Panel  (scripts/panels/prep_panel.py)
     is missing, no symbols are replaced (the class changes still happen).
     An alert reports how many objects of each kind were changed.
 
+Change Class Tool  (scripts/general/change_class_tool.py)
+    Pick a class from the class dropdown and click "Use". Then click
+    objects one at a time; each one clicked is moved into that class.
+    Click empty space to finish.
+      - Picks whatever the Selection tool would pick at that spot, so a
+        background shape, sheet border or viewport under the click counts as
+        an object and will be re-classed. Objects in hidden or locked
+        classes/layers can't be picked.
+      - Plug-in objects (e.g. ConnectCAD devices) are reset after the change
+        so they redraw.
+    Finish by clicking empty space, NOT Esc. Esc cancels the pick without
+    telling the script, and Vectorworks then refuses to run further scripts
+    until it is restarted.
+
 Not in the menu (archive/):
     change_adapter_socket.py - renames sockets inside the selected adapters
         to "PortNN" with tag "NN" (works, but not currently needed).
@@ -202,23 +218,27 @@ Not in the menu (archive/):
         vs.Message (not currently used).
 
 
-HELPER MODULES (helpers/)
--------------------------
-helpers/dialogs.py
+HELPER MODULES (scripts/helpers/)
+---------------------------------
+scripts/helpers/dialogs.py
     SETUP_DIALOG_C, SETDOWN_DIALOG_C, OK_BTN_ID, CANCEL_BTN_ID
         Event / button ids used by Layout Manager dialog handlers.
 
-helpers/utils.py
+scripts/helpers/utils.py
     output_path(filename)
                          Path for a debug/output file at the top of the
                          scripts folder.
     dim(text)            Converts a dimension string such as '2.5"' or
                          '3/4"' to document units.
+    parse_name_by_hyphen(text, n)
+                         The part just before the n-th hyphen:
+                         ('101-room-rack', 2) -> 'room'. '' if there
+                         are fewer than n parts.
     value_sort_key(value)
                          Sort key: numbers by value, text alphabetically
                          (with "Rack 2" before "Rack 10"), blanks last.
 
-helpers/records.py
+scripts/helpers/records.py
     obj_key(h)           Stable key for an object (its UUID); handles are
                          not reliable dictionary keys.
     get_record_names(h)  Names of all records attached to an object or
@@ -236,7 +256,7 @@ helpers/records.py
                          or "tag" field, falling back to the object name.
                          Shows one alert per run if no name can be found.
 
-helpers/devices.py
+scripts/helpers/devices.py
     DEVICE_RECORD, EQUIP_RECORD, SOCKET_RECORD, DEVICE_CRITERIA, EQUIP_CRITERIA
                          ConnectCAD plug-in names and search criteria.
     collect_equipment()  Every Equipment Item with its name.
@@ -249,13 +269,13 @@ helpers/devices.py
     change_device_room_number(h, name, number, rack)
                          The device update used by both room-number menus.
 
-helpers/circuits.py
+scripts/helpers/circuits.py
     get_circuit_prefix(h)
                          Part of a circuit number before the first "-".
     collect_circuit_prefixes()
                          Sorted list of every prefix in the drawing.
 
-helpers/sockets.py
+scripts/helpers/sockets.py
     How ConnectCAD stores sockets (found by testing):
       - A device's first child is a group holding its real contents (body
         shape, label, sockets). ConnectCAD rebuilds everything after that

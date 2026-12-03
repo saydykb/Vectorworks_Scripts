@@ -14,7 +14,7 @@ Use it to see where ConnectCAD keeps things like sockets on equipment items.
 import json
 import vs
 
-from helpers.utils import output_path
+from scripts.helpers.utils import output_path
 
 
 OUTPUT_FILE = output_path("inspect_output.txt")

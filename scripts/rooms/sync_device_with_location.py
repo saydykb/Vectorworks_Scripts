@@ -1,5 +1,5 @@
 import vs
-from helpers.devices import parse_room_name, parse_room_number, change_device_room_number
+from scripts.helpers.devices import parse_room_name, parse_room_number, change_device_room_number
 
 # supports boxes, polygons, and polylines
 def is_inside(h_device, h_box):

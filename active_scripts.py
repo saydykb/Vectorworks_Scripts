@@ -24,6 +24,12 @@ from scripts.panels.prep_panel import main as prep_panel
 from scripts.debug.get_info import get_info
 from scripts.debug.inspect_selected import main as inspect_selected
 
+# General
+from scripts.general.change_class_tool import main as change_class_tool
+
+# Records
+from scripts.records.make_droppoint_EquipItem import main as make_droppoint_EquipItem
+
 def main():
     dropdown = MainDropdownDialog()
     dropdown.add_choice("Change Room Numbers", lambda: change_device_room_numbers())
@@ -42,6 +48,8 @@ def main():
     dropdown.add_choice("Inspect Selected (writes inspect_output.txt)", lambda: inspect_selected())
     dropdown.add_choice("Find Equipment/Device Symbols", lambda: find_device_symbols())
     dropdown.add_choice("Prep Panel", lambda: prep_panel())
+    dropdown.add_choice("Change Class Tool", lambda: change_class_tool())
+    dropdown.add_choice("Droppoint to EquipItem", lambda: make_droppoint_EquipItem())
     dropdown.run()
 
 class MainDropdownDialog(CustomDropdownDialog):

@@ -13,10 +13,10 @@ Workflow
 """
 import vs
 
-from helpers.dialogs import SETUP_DIALOG_C, OK_BTN_ID
-from helpers.devices import DEVICE_RECORD, EQUIP_RECORD, DEVICE_CRITERIA, EQUIP_CRITERIA
-from helpers.records import get_record_name, obj_key, read_records
-from helpers.utils import value_sort_key
+from scripts.helpers.dialogs import SETUP_DIALOG_C, OK_BTN_ID
+from scripts.helpers.devices import DEVICE_RECORD, EQUIP_RECORD, DEVICE_CRITERIA, EQUIP_CRITERIA
+from scripts.helpers.records import get_record_name, obj_key, read_records
+from scripts.helpers.utils import value_sort_key
 
 
 NO_COPY = [DEVICE_RECORD, EQUIP_RECORD]   # records that are never synced

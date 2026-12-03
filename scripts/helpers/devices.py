@@ -2,7 +2,8 @@
 import re
 import vs
 
-from helpers.records import get_record_name
+from scripts.helpers.records import get_record_name
+from scripts.helpers.utils import parse_name_by_hyphen
 
 
 DEVICE_RECORD = "Device"
@@ -50,12 +51,7 @@ def parse_room_name(room_name):
 
 def parse_room_number(room_name):
     """'101-Lobby' -> '101'"""
-    room_number = re.search(r"^[^-]+", room_name)
-    if room_number:
-        room_number = room_number.group()
-    else:
-        room_number = room_name
-    return room_number
+    return parse_name_by_hyphen(room_name, 1) or room_name
 
 
 def change_device_room_number(h, name: str, num: str, rack=None):
