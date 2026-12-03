@@ -18,8 +18,8 @@ How ConnectCAD stores things (found by inspecting devices and testing in Vectorw
 import json
 import vs
 
-from helpers.devices import EQUIP_RECORD, SOCKET_RECORD
-from helpers.utils import dim
+from scripts.helpers.devices import EQUIP_RECORD, SOCKET_RECORD
+from scripts.helpers.utils import dim
 
 
 FIRST_SOCKET_OFFSET = '3/4"'   # top of the device body -> first socket insertion point

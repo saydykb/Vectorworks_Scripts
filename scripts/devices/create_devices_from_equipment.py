@@ -2,7 +2,7 @@
 Create a ConnectCAD device for every Equipment Item.
 
     1. Ask which design layer the devices go on.
-    2. Find every Equipment Item and read its name (helpers.devices.collect_equipment).
+    2. Find every Equipment Item and read its name (scripts.helpers.devices.collect_equipment).
     3. For each one, draw a 2.5" wide rectangle and turn it into a device with
        CC_DeviceFromShape, so everything else is ConnectCAD's default. The device
        Name and Display Tag are set to the equipment item's name.
@@ -20,13 +20,13 @@ layer are skipped, so the script can be re-run safely.
 import os
 import vs
 
-from helpers.dialogs import SETUP_DIALOG_C, OK_BTN_ID
-from helpers.devices import DEVICE_RECORD, collect_equipment
-from helpers.sockets import (DEVICE_DEFINITION_RECORD, SOCKET_GROUPS_FIELD, _read_socket_groups,
+from scripts.helpers.dialogs import SETUP_DIALOG_C, OK_BTN_ID
+from scripts.helpers.devices import DEVICE_RECORD, collect_equipment
+from scripts.helpers.sockets import (DEVICE_DEFINITION_RECORD, SOCKET_GROUPS_FIELD, _read_socket_groups,
                              add_sockets, body_height_for, count_per_side, device_parts,
                              equipment_socket_groups, expand_socket_groups,
                              socket_definition_sources)
-from helpers.utils import dim, output_path
+from scripts.helpers.utils import dim, output_path
 from scripts.devices.align_device_sockets import align_device_sockets
 
 

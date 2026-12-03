@@ -1,8 +1,8 @@
 import vs
 import re
 
-from helpers.circuits import collect_circuit_prefixes
-from helpers.dialogs import SETUP_DIALOG_C
+from scripts.helpers.circuits import collect_circuit_prefixes
+from scripts.helpers.dialogs import SETUP_DIALOG_C
 
 def main():
     HAS_HELP = False

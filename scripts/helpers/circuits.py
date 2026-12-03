@@ -1,6 +1,7 @@
 """ConnectCAD circuit helpers."""
-import re
 import vs
+
+from scripts.helpers.utils import parse_name_by_hyphen
 
 
 CIRCUIT_RECORD = "Circuit"
@@ -9,8 +10,7 @@ CIRCUIT_RECORD = "Circuit"
 def get_circuit_prefix(h):
     """Prefix of a circuit number (everything before the first '-'), or None."""
     circuit_number = vs.GetRField(h, CIRCUIT_RECORD, "Number")
-    match = re.search(r"^[^-]+", circuit_number)
-    return match.group() if match else None
+    return parse_name_by_hyphen(circuit_number, 1) or None
 
 
 def collect_circuit_prefixes():

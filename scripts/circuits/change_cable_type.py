@@ -2,8 +2,8 @@ import vs
 import os
 from pathlib import Path
 
-from helpers.circuits import get_circuit_prefix, collect_circuit_prefixes
-from helpers.dialogs import SETUP_DIALOG_C
+from scripts.helpers.circuits import get_circuit_prefix, collect_circuit_prefixes
+from scripts.helpers.dialogs import SETUP_DIALOG_C
 
 
 def get_cable_types():

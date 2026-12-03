@@ -4,8 +4,9 @@ import re
 import vs
 
 
-# Top of the scripts folder (the folder that holds main.py and helpers/)
-SCRIPTS_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Top of the Vectorworks_Scripts folder (the folder that holds main.py).
+# This file is scripts/helpers/utils.py, so go up three levels.
+SCRIPTS_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
 def output_path(filename):
@@ -19,6 +20,20 @@ def dim(text):
     if not ok:
         raise ValueError(f"Could not read dimension {text!r}")
     return value
+
+
+def parse_name_by_hyphen(text, n):
+    """
+    The part of `text` just before its n-th hyphen (n counts from 1):
+        parse_name_by_hyphen('101-room-rack', 1) -> '101'
+        parse_name_by_hyphen('101-room-rack', 2) -> 'room'
+        parse_name_by_hyphen('101-room-rack', 3) -> 'rack'   (last part, after the final hyphen)
+    Returns '' if `text` has fewer than n parts.
+    """
+    if n < 1:
+        raise ValueError(f"n must be 1 or more, got {n}")
+    parts = text.split("-")
+    return parts[n - 1] if n <= len(parts) else ""
 
 
 def value_sort_key(value):

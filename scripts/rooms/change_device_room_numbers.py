@@ -1,6 +1,6 @@
 import vs
 
-from helpers.devices import parse_room_name, parse_room_number, change_device_room_number
+from scripts.helpers.devices import parse_room_name, parse_room_number, change_device_room_number
 
 PLUGIN_TYPE = 86
 ROOM_TEXT_ID = 3

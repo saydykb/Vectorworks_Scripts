@@ -2,7 +2,7 @@ import os
 import csv
 import vs
 
-from helpers.records import get_record_names
+from scripts.helpers.records import get_record_names
 
 # Resource type for symbol definitions in BuildResourceList
 SYMBOL_RESOURCE = 16

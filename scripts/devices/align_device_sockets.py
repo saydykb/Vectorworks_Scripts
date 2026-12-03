@@ -15,9 +15,9 @@ create_devices_from_equipment.py calls align_device_sockets() on each new device
 """
 import vs
 
-from helpers.devices import DEVICE_RECORD, SOCKET_RECORD
-from helpers.sockets import LEFT, device_body, device_parts, socket_side, socket_y
-from helpers.utils import dim
+from scripts.helpers.devices import DEVICE_RECORD, SOCKET_RECORD
+from scripts.helpers.sockets import LEFT, device_body, device_parts, socket_side, socket_y
+from scripts.helpers.utils import dim
 
 
 TOLERANCE = '0.001"'   # closer than this counts as already in place
