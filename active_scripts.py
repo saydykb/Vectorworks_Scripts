@@ -29,6 +29,7 @@ from scripts.general.change_class_tool import main as change_class_tool
 
 # Records
 from scripts.equipment.make_droppoint_EquipItem import main as make_droppoint_EquipItem
+from scripts.equipment.rename_droppoints import main as rename_droppoints
 
 def main():
     dropdown = MainDropdownDialog()
@@ -50,6 +51,7 @@ def main():
     dropdown.add_choice("Prep Panel", lambda: prep_panel())
     dropdown.add_choice("Change Class Tool", lambda: change_class_tool())
     dropdown.add_choice("Droppoint to EquipItem", lambda: make_droppoint_EquipItem())
+    dropdown.add_choice("Rename Drop Points", lambda: rename_droppoints())
     dropdown.run()
 
 class MainDropdownDialog(CustomDropdownDialog):
