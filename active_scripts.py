@@ -28,7 +28,7 @@ from scripts.debug.inspect_selected import main as inspect_selected
 from scripts.general.change_class_tool import main as change_class_tool
 
 # Records
-from scripts.records.make_droppoint_EquipItem import main as make_droppoint_EquipItem
+from scripts.equipment.make_droppoint_EquipItem import main as make_droppoint_EquipItem
 
 def main():
     dropdown = MainDropdownDialog()

@@ -51,7 +51,7 @@ def parse_room_name(room_name):
 
 def parse_room_number(room_name):
     """'101-Lobby' -> '101'"""
-    return parse_name_by_hyphen(room_name, 1) or room_name
+    return parse_name_by_hyphen(room_name, 0) or room_name
 
 
 def change_device_room_number(h, name: str, num: str, rack=None):

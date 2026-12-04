@@ -24,16 +24,16 @@ def dim(text):
 
 def parse_name_by_hyphen(text, n):
     """
-    The part of `text` just before its n-th hyphen (n counts from 1):
-        parse_name_by_hyphen('101-room-rack', 1) -> '101'
-        parse_name_by_hyphen('101-room-rack', 2) -> 'room'
-        parse_name_by_hyphen('101-room-rack', 3) -> 'rack'   (last part, after the final hyphen)
-    Returns '' if `text` has fewer than n parts.
+    The n-th hyphen-separated part of `text` (n counts from 0):
+        parse_name_by_hyphen('101-room-rack', 0) -> '101'
+        parse_name_by_hyphen('101-room-rack', 1) -> 'room'
+        parse_name_by_hyphen('101-room-rack', 2) -> 'rack'   (last part, after the final hyphen)
+    Returns '' if `text` has n or fewer parts.
     """
-    if n < 1:
-        raise ValueError(f"n must be 1 or more, got {n}")
+    if n < 0:
+        raise ValueError(f"n must be 0 or more, got {n}")
     parts = text.split("-")
-    return parts[n - 1] if n <= len(parts) else ""
+    return parts[n] if n < len(parts) else ""
 
 
 def value_sort_key(value):

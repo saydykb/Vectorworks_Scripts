@@ -10,7 +10,7 @@ CIRCUIT_RECORD = "Circuit"
 def get_circuit_prefix(h):
     """Prefix of a circuit number (everything before the first '-'), or None."""
     circuit_number = vs.GetRField(h, CIRCUIT_RECORD, "Number")
-    return parse_name_by_hyphen(circuit_number, 1) or None
+    return parse_name_by_hyphen(circuit_number, 0) or None
 
 
 def collect_circuit_prefixes():
